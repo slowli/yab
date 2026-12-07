@@ -24,6 +24,7 @@ wildcards = "deny"
 allow-wildcard-paths = true
 skip-tree = [
   { name = "syn", version = "^2" },
+  { name = "windows-sys", version = "^0.61" },
   # Requested by `crabgrind` via `bindgen`; `crabgrind` also requests v2 via `cc`
   { name = "shlex", version = "^1" },
 ]
