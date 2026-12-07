@@ -198,10 +198,8 @@ fn main() {
     )
     .unwrap();
 
-    if !is_baseline {
-        if let Some(stats) = stats.breakdown.get(&bench_name) {
-            print_stats(&mut writer, stats);
-        }
+    if !is_baseline && let Some(stats) = stats.breakdown.get(&bench_name) {
+        print_stats(&mut writer, stats);
     }
 
     writeln!(

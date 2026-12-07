@@ -5,6 +5,10 @@ The project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Changed
+
+- Bump minimum supported Rust version to 1.88.
+
 ## 0.2.0 - 2026-07-18
 
 ### Added
