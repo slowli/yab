@@ -154,18 +154,18 @@
   "hash_set/collect": {
     "summary": {
       "instructions": {
-        "total": 1562312,
-        "l1_misses": 13,
-        "l3_misses": 13
+        "total": 1542591,
+        "l1_misses": 15,
+        "l3_misses": 15
       },
       "data_reads": {
-        "total": 100524,
-        "l1_misses": 2768,
+        "total": 110497,
+        "l1_misses": 2738,
         "l3_misses": 3
       },
       "data_writes": {
-        "total": 116490,
-        "l1_misses": 8723,
+        "total": 96462,
+        "l1_misses": 8753,
         "l3_misses": 2296
       }
     }
@@ -211,18 +211,18 @@
   "random_walk/1000000": {
     "summary": {
       "instructions": {
-        "total": 1800023,
+        "total": 2000025,
         "l1_misses": 0,
         "l3_misses": 0
       },
       "data_reads": {
-        "total": 300008,
-        "l1_misses": 99566,
+        "total": 500007,
+        "l1_misses": 99564,
         "l3_misses": 0
       },
       "data_writes": {
         "total": 200008,
-        "l1_misses": 0,
+        "l1_misses": 1,
         "l3_misses": 0
       }
     }
@@ -230,18 +230,18 @@
   "random_walk/10000000": {
     "summary": {
       "instructions": {
-        "total": 1800023,
+        "total": 2000025,
         "l1_misses": 0,
         "l3_misses": 0
       },
       "data_reads": {
-        "total": 300008,
-        "l1_misses": 99960,
-        "l3_misses": 11182
+        "total": 500007,
+        "l1_misses": 99959,
+        "l3_misses": 11198
       },
       "data_writes": {
         "total": 200008,
-        "l1_misses": 0,
+        "l1_misses": 1,
         "l3_misses": 0
       }
     }

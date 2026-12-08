@@ -2,31 +2,48 @@
   "hash_set/collect": {
     "summary": {
       "instructions": {
-        "total": 1562312,
-        "l1_misses": 13,
-        "l3_misses": 13
+        "total": 1542591,
+        "l1_misses": 15,
+        "l3_misses": 15
       },
       "data_reads": {
-        "total": 100524,
-        "l1_misses": 2768,
+        "total": 110497,
+        "l1_misses": 2738,
         "l3_misses": 3
       },
       "data_writes": {
-        "total": 116490,
-        "l1_misses": 8723,
+        "total": 96462,
+        "l1_misses": 8753,
         "l3_misses": 2296
       }
     },
     "breakdown": {
-      "__memset_avx2_unaligned_erms@./string/../sysdeps/x86_64/multiarch/memset-vec-unaligned-erms.S": {
+      "<hashbrown::map::HashMap<u64, (), core::hash::BuildHasherDefault<std::hash::random::DefaultHasher>>>::insert": {
         "instructions": {
-          "total": 16417,
+          "total": 1365721,
           "l1_misses": 0,
           "l3_misses": 0
         },
         "data_reads": {
-          "total": 2,
+          "total": 110404,
+          "l1_misses": 2719,
+          "l3_misses": 0
+        },
+        "data_writes": {
+          "total": 70000,
+          "l1_misses": 8491,
+          "l3_misses": 2039
+        }
+      },
+      "__memset_avx2_unaligned_erms@./string/../sysdeps/x86_64/multiarch/memset-vec-unaligned-erms.S": {
+        "instructions": {
+          "total": 16419,
           "l1_misses": 0,
+          "l3_misses": 0
+        },
+        "data_reads": {
+          "total": 3,
+          "l1_misses": 2,
           "l3_misses": 0
         },
         "data_writes": {
@@ -35,21 +52,21 @@
           "l3_misses": 256
         }
       },
-      "<hashbrown::set::HashSet<u64, core::hash::BuildHasherDefault<std::hash::random::DefaultHasher>> as core::iter::traits::collect::Extend<u64>>::extend::<core::iter::adapters::map::Map<core::ops::range::Range<i32>, yab_e2e_tests::main::{closure#8}::{closure#0}::{closure#0}>>": {
+      "yab::cachegrind::run_instrumented::<3, yab_e2e_tests::main::{closure#8}>": {
         "instructions": {
-          "total": 1545395,
+          "total": 160029,
           "l1_misses": 0,
           "l3_misses": 0
         },
         "data_reads": {
-          "total": 100424,
-          "l1_misses": 2744,
+          "total": 6,
+          "l1_misses": 3,
           "l3_misses": 0
         },
         "data_writes": {
-          "total": 100009,
-          "l1_misses": 8457,
-          "l3_misses": 2039
+          "total": 10011,
+          "l1_misses": 0,
+          "l3_misses": 0
         }
       }
     }
