@@ -160,7 +160,7 @@ impl Reporter for RegressionChecker {
 
             self.logger.fatal(&format_args!(
                 "{len} bench{plural} ha{s_or_ve} regressed by >{threshold:.1}%:\n{list}",
-                plural = if len == 1 { "" } else { "s" },
+                plural = if len == 1 { "" } else { "es" },
                 s_or_ve = if len == 1 { "s" } else { "ve" },
                 threshold = self.threshold * 100.0
             ));

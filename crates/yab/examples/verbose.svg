@@ -1,5 +1,5 @@
-<!-- Created with term-transcript v0.5.0-beta.1 (https://github.com/slowli/term-transcript) -->
-<svg viewBox="0 -22 720 471.2" width="720" height="471.2" xmlns="http://www.w3.org/2000/svg">
+<!-- Created with term-transcript v0.5.0 (https://github.com/slowli/term-transcript) -->
+<svg viewBox="0 -22 720 488" width="720" height="488" xmlns="http://www.w3.org/2000/svg">
   <switch>
     <g requiredExtensions="http://www.w3.org/1999/xhtml">
       <style>
@@ -57,9 +57,9 @@
         .fg5 { color: #833c9f; } .bg5 { background: #833c9f; }
         .fg6 { color: #0ac1cd; } .bg6 { background: #0ac1cd; }
         .fg7 { color: #e5e5e5; } .bg7,.inv.bg-none { background: #e5e5e5; }
-        .fg8 { color: #666666; } .bg8 { background: #666666; }
+        .fg8 { color: #666; } .bg8 { background: #666; }
         .fg9 { color: #ff00a0; } .bg9 { background: #ff00a0; }
-        .fg10 { color: #ccff00; } .bg10 { background: #ccff00; }
+        .fg10 { color: #cf0; } .bg10 { background: #cf0; }
         .fg11 { color: #ff9f00; } .bg11 { background: #ff9f00; }
         .fg12 { color: #48c6ff; } .bg12 { background: #48c6ff; }
         .fg13 { color: #be67e1; } .bg13 { background: #be67e1; }
@@ -72,13 +72,13 @@
       <circle cx="37" cy="-9" r="7" style="fill: #ffe755;"/>
       <circle cx="57" cy="-9" r="7" style="fill: #cee318;"/>
 
-      <svg x="0" y="10" width="720" height="429.2" viewBox="0 0 720 429.2" overflow="hidden">
-        <foreignObject width="720" height="429.2">
+      <svg x="0" y="10" width="720" height="446" viewBox="0 0 720 446" overflow="hidden">
+        <foreignObject width="720" height="446">
           <div xmlns="http://www.w3.org/1999/xhtml" class="container">
             <div class="input" data-exit-status="0"><pre><span class="prompt">$</span> cargo bench --bench all -- --quiet random_walk/10000000</pre></div>
             <div class="output"><pre><span class="line">[<span class="bold fg10">√</span>] random_walk<span class="fg3">/10000000</span><span class="dimmed"><span> (10ms)</span></span>
-</span><span class="line">├ Instructions           1800023
-</span><span class="line">└ Est. cycles            3035339</span></pre></div>
+</span><span class="line">├ Instructions           2000025
+</span><span class="line">└ Est. cycles            3435820</span></pre></div>
             <div class="input input-hidden" data-exit-status="0"><pre><span class="prompt">$</span> export CACHEGRIND_WRAPPER&#x3D;&quot;$CACHEGRIND_WRAPPER:--profile&#x3D;cmp&quot;</pre></div>
 <div class="output-sep"></div>            <div class="output"><pre></pre></div>
             <div class="input" data-exit-status="0"><pre><span class="prompt">$</span> cargo bench --bench all -- --verbose random_walk/10000000
@@ -88,19 +88,20 @@
 </span><span class="line">[<span class="fg14">*</span>] random_walk<span class="fg3">/10000000</span><span class="dimmed"><span> @ e2e-tests/src/lib.rs:50</span></span>: started
 </span><span class="line">[<span class="fg14">*</span>] random_walk<span class="fg3">/10000000</span><span class="dimmed"><span> @ e2e-tests/src/lib.rs:50</span></span>: estimated warm-up iterations<b class="hard-br"></b>
 </span><span class="line">: 1
-</span><span class="line">[<span class="fg14">*</span>] random_walk<span class="fg3">/10000000</span><span class="dimmed"><span> @ e2e-tests/src/lib.rs:50</span></span>: captured baseline (1771211 i<b class="hard-br"></b>
+</span><span class="line">[<span class="fg14">*</span>] random_walk<span class="fg3">/10000000</span><span class="dimmed"><span> @ e2e-tests/src/lib.rs:50</span></span>: captured baseline (1971225 i<b class="hard-br"></b>
 </span><span class="line">nstructions)
-</span><span class="line">[<span class="bold fg10">√</span>] random_walk<span class="fg3">/10000000</span><span class="dimmed"><span> @ e2e-tests/src/lib.rs:50</span></span><span class="dimmed"><span> (10ms)</span></span>
-</span><span class="line">├ Instructions           1770011<span class="fg10">       -30012 (-1.67%)</span>
-</span><span class="line">├ L1 hits                2140042<span class="fg10">       -60037 (-2.73%)</span>
-</span><span class="line">│ ├ Instr.               1770011<span class="fg10">       -30012 (-1.67%)</span>
-</span><span class="line">│ ├ Data reads            180024<span class="fg10">       -20024 (-10.01%)</span>
-</span><span class="line">│ └ Data writes           190007<span class="fg10">       -10001 (-5.00%)</span>
-</span><span class="line">├ L2/L3 hits               88676<span class="fg10">         -102 (-0.11%)</span>
-</span><span class="line">│ └ Data reads             88676<span class="fg10">         -102 (-0.11%)</span>
-</span><span class="line">├ RAM accesses             11309<span class="fg9">         +127 (+1.14%)</span>
-</span><span class="line">│ └ Data reads             11309<span class="fg9">         +127 (+1.14%)</span>
-</span><span class="line">└ Est. cycles            2979237<span class="fg10">       -56102 (-1.85%)</span></span></pre></div>
+</span><span class="line">[<span class="bold fg10">√</span>] random_walk<span class="fg3">/10000000</span><span class="dimmed"><span> @ e2e-tests/src/lib.rs:50 (10ms)</span></span>
+</span><span class="line">├ Instructions           1970025<span class="fg10">       -30000 (-1.50%)</span>
+</span><span class="line">├ L1 hits                2550475<span class="fg10">       -49605 (-1.91%)</span>
+</span><span class="line">│ ├ Instr.               1970025<span class="fg10">       -30000 (-1.50%)</span>
+</span><span class="line">│ ├ Data reads            390443<span class="fg10">        -9605 (-2.40%)</span>
+</span><span class="line">│ └ Data writes           190007<span class="fg10">       -10000 (-5.00%)</span>
+</span><span class="line">├ L2/L3 hits               99565<span class="fg9">       +10803 (+12.17%)</span>
+</span><span class="line">│ ├ Data reads             99564<span class="fg9">       +10803 (+12.17%)</span>
+</span><span class="line">│ └ Data writes                1
+</span><span class="line">├ RAM accesses                 0<span class="fg10">       -11198 (-100.00%)</span>
+</span><span class="line">│ └ Data reads                 0<span class="fg10">       -11198 (-100.00%)</span>
+</span><span class="line">└ Est. cycles            3048300<span class="fg10">      -387520 (-11.28%)</span></span></pre></div>
           </div>
         </foreignObject>
       </svg>

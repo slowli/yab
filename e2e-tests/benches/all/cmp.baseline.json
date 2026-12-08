@@ -21,18 +21,18 @@
   "random_walk/10000000": {
     "summary": {
       "instructions": {
-        "total": 1770011,
+        "total": 1970025,
         "l1_misses": 0,
         "l3_misses": 0
       },
       "data_reads": {
-        "total": 280009,
-        "l1_misses": 99985,
-        "l3_misses": 11309
+        "total": 490007,
+        "l1_misses": 99564,
+        "l3_misses": 0
       },
       "data_writes": {
-        "total": 190007,
-        "l1_misses": 0,
+        "total": 190008,
+        "l1_misses": 1,
         "l3_misses": 0
       }
     }

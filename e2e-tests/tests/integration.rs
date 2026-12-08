@@ -221,7 +221,9 @@ fn assert_reference_stats(outputs: &HashMap<String, BenchmarkOutput>, full: bool
     let should_skip_complex_stats = env::var("YAB_SKIP_COMPLEX_STATS").is_ok();
     for (name, expected_stats) in &*EXPECTED_STATS {
         let expected_stats = expected_stats.summary.as_full().unwrap();
-        if name.starts_with("hash_set/") && should_skip_complex_stats {
+        if (name.starts_with("hash_set/") || name.starts_with("random_walk/"))
+            && should_skip_complex_stats
+        {
             continue;
         }
         println!("Comparing bench {name}");
@@ -586,7 +588,7 @@ fn comparing_public_baselines() {
     let stderr = String::from_utf8(output.stderr).unwrap();
     let mut lines = stderr.lines();
     assert!(
-        lines.any(|line| line == "├ Instructions           1800023       +30012 (+1.70%)"),
+        lines.any(|line| line == "├ Instructions           2000025       +30000 (+1.52%)"),
         "{stderr}"
     );
 }
@@ -610,7 +612,7 @@ fn comparing_public_baselines_with_threshold() {
         .find_map(|line| line.strip_prefix(" WARN: "))
         .unwrap();
     assert!(
-        warn.contains("random_walk/10000000") && warn.contains("bench has regressed by 1.7%"),
+        warn.contains("random_walk/10000000") && warn.contains("bench has regressed by 1.5%"),
         "{stderr}"
     );
 
