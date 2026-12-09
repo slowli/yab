@@ -1,4 +1,5 @@
 use std::{
+    collections::HashSet,
     env, error,
     ffi::OsString,
     num,
@@ -136,12 +137,18 @@ pub(crate) struct BenchOptions {
     #[arg(long, value_name = "BASELINE", conflicts_with = "list")]
     #[allow(clippy::option_option)] // necessary for clap
     print: Option<Option<String>>,
-    /// Match benchmark names exactly.
+
+    /// Match benchmark names exactly (including `--skip`ped benchmarks), rather than interpreting them
+    /// as regular expressions.
     #[arg(long)]
     exact: bool,
-    /// Skip benchmarks whose names do not match FILTER (a regular expression).
+    /// Skip benchmarks whose names match FILTER (a regular expression). May be specified multiple times.
+    /// Takes precedence over filters specified as positional arguments.
+    #[arg(long, value_name = "FILTER")]
+    skip: Vec<String>,
+    /// Skip benchmarks whose names do not match FILTER (a regular expression). May be specified multiple times.
     #[arg(name = "FILTER")]
-    filter: Option<String>,
+    filter: Vec<String>,
 }
 
 impl BenchOptions {
@@ -179,11 +186,10 @@ impl BenchOptions {
         }
     }
 
-    pub(crate) fn id_matcher(&self) -> Result<IdMatcher, regex::Error> {
-        Ok(match &self.filter {
-            None => IdMatcher::Any,
-            Some(str) if self.exact => IdMatcher::Exact(str.clone()),
-            Some(re) => IdMatcher::Regex(Regex::new(re)?),
+    pub(crate) fn id_filter(&self) -> Result<IdFilter, regex::Error> {
+        Ok(IdFilter {
+            skipped: IdMatcher::new(&self.skip, self.exact)?,
+            included: IdMatcher::new(&self.filter, self.exact)?,
         })
     }
 
@@ -304,18 +310,52 @@ impl CachegrindOptions {
 }
 
 #[derive(Debug)]
+pub(crate) struct IdFilter {
+    skipped: Option<IdMatcher>,
+    included: Option<IdMatcher>,
+}
+
+impl IdFilter {
+    pub(crate) fn matches(&self, id: &BenchmarkId) -> bool {
+        if let Some(matcher) = &self.skipped
+            && matcher.matches(id)
+        {
+            return false;
+        }
+
+        self.included
+            .as_ref()
+            .is_none_or(|matcher| matcher.matches(id))
+    }
+}
+
+#[derive(Debug)]
 pub(crate) enum IdMatcher {
-    Any,
-    Exact(String),
-    Regex(Regex),
+    Exact(HashSet<String>),
+    Regex(Vec<Regex>),
 }
 
 impl IdMatcher {
-    pub(crate) fn matches(&self, id: &BenchmarkId) -> bool {
+    fn new(strings: &[String], exact: bool) -> Result<Option<Self>, regex::Error> {
+        if strings.is_empty() {
+            return Ok(None);
+        }
+
+        Ok(Some(if exact {
+            Self::Exact(strings.iter().cloned().collect())
+        } else {
+            let regexes = strings
+                .iter()
+                .map(|re| Regex::new(re))
+                .collect::<Result<_, _>>();
+            Self::Regex(regexes?)
+        }))
+    }
+
+    fn matches(&self, id: &BenchmarkId) -> bool {
         match self {
-            Self::Any => true,
-            Self::Exact(s) => *s == id.to_string(),
-            Self::Regex(regex) => regex.is_match(&id.to_string()),
+            Self::Exact(strings) => strings.contains(&id.to_string()),
+            Self::Regex(regexes) => regexes.iter().any(|regex| regex.is_match(&id.to_string())),
         }
     }
 }
