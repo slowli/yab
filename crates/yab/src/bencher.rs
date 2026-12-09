@@ -14,7 +14,7 @@ use std::{
 use crate::{
     BenchmarkId, Capture, cachegrind,
     cachegrind::{CachegrindOutput, SpawnArgs},
-    options::{BenchOptions, CachegrindOptions, IdMatcher, Options},
+    options::{BenchOptions, CachegrindOptions, IdFilter, Options},
     reporter::{
         BenchmarkOutput, BenchmarkReporter, Logger, PrintingReporter, Reporter, SeqReporter,
         baseline::{BaselineSaver, RegressionChecker},
@@ -83,7 +83,7 @@ impl BenchModeData {
 #[derive(Debug)]
 struct MainBencher {
     options: BenchOptions,
-    id_matcher: IdMatcher,
+    id_filter: IdFilter,
     mode: BenchModeData,
     reporter: SeqReporter,
     baseline: Arc<OnceLock<Baseline>>,
@@ -133,8 +133,8 @@ impl MainBencher {
             }
         }
 
-        let id_matcher = match options.id_matcher() {
-            Ok(matcher) => matcher,
+        let id_filter = match options.id_filter() {
+            Ok(filter) => filter,
             Err(err) => {
                 logger.fatal(&err);
             }
@@ -152,7 +152,7 @@ impl MainBencher {
 
         Self {
             options,
-            id_matcher,
+            id_filter,
             mode,
             reporter,
             baseline: Arc::default(),
@@ -166,14 +166,8 @@ impl MainBencher {
         mut bench_fn: impl FnMut(Vec<Capture>),
     ) {
         let matches = capture_names.iter().enumerate().filter_map(|(idx, name)| {
-            let matched_id = if name.is_empty() {
-                id.clone()
-            } else {
-                let mut concatenated_id = id.clone();
-                concatenated_id.capture = Some(name);
-                concatenated_id
-            };
-            self.id_matcher
+            let matched_id = id.with_capture(name);
+            self.id_filter
                 .matches(&matched_id)
                 .then_some((idx, matched_id))
         });
@@ -234,7 +228,9 @@ impl MainBencher {
                 }
             }
             BenchModeData::List => {
-                PrintingReporter::report_list_item(id);
+                for (_, id) in &matches {
+                    PrintingReporter::report_list_item(id);
+                }
             }
             BenchModeData::PrintResults { current } => {
                 for (active_capture, id) in matches {

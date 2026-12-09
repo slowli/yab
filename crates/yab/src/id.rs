@@ -89,4 +89,14 @@ impl BenchmarkId {
             self.to_string()
         }
     }
+
+    pub(crate) fn with_capture(&self, capture_name: &'static str) -> Self {
+        if capture_name.is_empty() {
+            self.clone()
+        } else {
+            let mut concatenated_id = self.clone();
+            concatenated_id.capture = Some(capture_name);
+            concatenated_id
+        }
+    }
 }

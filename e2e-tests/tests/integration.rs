@@ -120,6 +120,155 @@ fn testing_with_regex_filter() {
 }
 
 #[test]
+fn listing_with_filter() {
+    let output = Command::new(EXE_PATH)
+        .args(["--bench", "--list", "/\\d+$"])
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    let test_names: HashSet<_> = stdout
+        .lines()
+        .filter_map(|line| line.strip_suffix(": benchmark"))
+        .collect();
+    assert_eq!(
+        test_names,
+        HashSet::from([
+            "fib/15",
+            "fib/20",
+            "fib/25",
+            "random_walk/1000000",
+            "random_walk/10000000"
+        ])
+    );
+}
+
+#[test]
+fn listing_with_exact_filters() {
+    let output = Command::new(EXE_PATH)
+        .args(["--bench", "--list", "--exact", "guard", "hash_set"])
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    let test_names: HashSet<_> = stdout
+        .lines()
+        .filter_map(|line| line.strip_suffix(": benchmark"))
+        .collect();
+    assert_eq!(test_names, HashSet::from(["guard"]));
+}
+
+#[test]
+fn listing_with_multiple_filters() {
+    let output = Command::new(EXE_PATH)
+        .args(["--bench", "--list", "hash_set", "random_walk"])
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    let test_names: HashSet<_> = stdout
+        .lines()
+        .filter_map(|line| line.strip_suffix(": benchmark"))
+        .collect();
+    assert_eq!(
+        test_names,
+        HashSet::from([
+            "hash_set/sum",
+            "hash_set/drain",
+            "hash_set/collect",
+            "random_walk/1000000",
+            "random_walk/10000000"
+        ])
+    );
+}
+
+#[test]
+fn listing_with_skips() {
+    let output = Command::new(EXE_PATH)
+        .args(["--bench", "--list", "--skip", "\\d+"])
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    let test_names: HashSet<_> = stdout
+        .lines()
+        .filter_map(|line| line.strip_suffix(": benchmark"))
+        .collect();
+    assert_eq!(
+        test_names,
+        HashSet::from([
+            "fib_capture",
+            "fib_short",
+            "fib_long",
+            "guard",
+            "guard/explicit",
+            "hash_set/sum",
+            "hash_set/drain",
+            "hash_set/collect",
+        ])
+    );
+}
+
+#[test]
+fn listing_with_skips_and_filters() {
+    let output = Command::new(EXE_PATH)
+        .args(["--bench", "--list", "--skip", "\\d+", "fib"])
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    let test_names: HashSet<_> = stdout
+        .lines()
+        .filter_map(|line| line.strip_suffix(": benchmark"))
+        .collect();
+    assert_eq!(
+        test_names,
+        HashSet::from(["fib_capture", "fib_short", "fib_long",])
+    );
+}
+
+#[test]
+fn listing_with_exact_skips() {
+    let output = Command::new(EXE_PATH)
+        .args([
+            "--bench", "--list", "--exact", "--skip", "guard", "--skip", "fib_long",
+        ])
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    let test_names: HashSet<_> = stdout
+        .lines()
+        .filter_map(|line| line.strip_suffix(": benchmark"))
+        .collect();
+    assert_eq!(
+        test_names,
+        HashSet::from([
+            "fib_short",
+            "hash_set/sum",
+            "rng/10000/gen_array",
+            "hash_set/collect",
+            "random_walk/1000000",
+            "guard/explicit",
+            "fib/25",
+            "rng/10000/gen_in_loop",
+            "random_walk/10000000",
+            "rng/10000/outer",
+            "fib/20",
+            "hash_set/drain",
+            "fib_capture",
+            "fib/15",
+        ])
+    );
+}
+
+#[test]
 fn benchmarking_everything() {
     let temp_dir = tempfile::TempDir::new().unwrap();
     let out_path = temp_dir.path().join("out.json");
