@@ -13,8 +13,6 @@ allow = [
   "MIT",
   "Apache-2.0",
   "Unicode-3.0",
-  "ISC",
-  "BSD-3-Clause",
 ]
 confidence-threshold = 0.8
 
@@ -25,8 +23,6 @@ allow-wildcard-paths = true
 skip-tree = [
   { name = "syn", version = "^2" },
   { name = "windows-sys", version = "^0.61" },
-  # Requested by `crabgrind` via `bindgen`; `crabgrind` also requests v2 via `cc`
-  { name = "shlex", version = "^1" },
 ]
 
 [sources]
